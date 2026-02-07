@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <!-- Background -->
+  <rect width="800" height="800" fill="#FAF7F2"/>
+  
+  <!-- Decorative circles and shapes in cream and gold -->
+  <circle cx="650" cy="150" r="120" fill="#F4EFE8" opacity="0.6"/>
+  <circle cx="150" cy="650" r="100" fill="#F4EFE8" opacity="0.5"/>
+  
+  <!-- Main figure - elegant shopping bag with gold accents -->
+  <g transform="translate(250, 150)">
+    <!-- Shopping bag body -->
+    <path d="M50 100 L50 400 L300 400 L300 100 Z" fill="#FFFFFF" stroke="#C2A875" stroke-width="3"/>
+    <path d="M50 100 L80 80 L270 80 L300 100 Z" fill="#F4EFE8" stroke="#C2A875" stroke-width="3"/>
+    
+    <!-- Handles -->
+    <path d="M110 100 Q110 50 150 50 Q190 50 190 100" fill="none" stroke="#C2A875" stroke-width="4" stroke-linecap="round"/>
+    
+    <!-- Decorative gold pattern on bag -->
+    <circle cx="175" cy="220" r="40" fill="none" stroke="#C2A875" stroke-width="2" opacity="0.7"/>
+    <circle cx="175" cy="220" r="25" fill="none" stroke="#A88C5D" stroke-width="2" opacity="0.5"/>
+    
+    <!-- Geometric patterns -->
+    <line x1="100" y1="300" x2="250" y2="300" stroke="#EAE4DA" stroke-width="2"/>
+    <line x1="100" y1="320" x2="250" y2="320" stroke="#EAE4DA" stroke-width="2"/>
+    <line x1="100" y1="340" x2="250" y2="340" stroke="#EAE4DA" stroke-width="2"/>
+  </g>
+  
+  <!-- Floating geometric elements -->
+  <g opacity="0.4">
+    <circle cx="120" cy="200" r="8" fill="#C2A875"/>
+    <circle cx="680" cy="400" r="12" fill="#A88C5D"/>
+    <circle cx="700" cy="600" r="10" fill="#C2A875"/>
+    <circle cx="150" cy="450" r="6" fill="#A88C5D"/>
+  </g>
+  
+  <!-- Art deco inspired corner decorations -->
+  <g stroke="#C2A875" stroke-width="2" fill="none" opacity="0.5">
+    <path d="M 50 50 L 100 50 L 100 100"/>
+    <path d="M 750 50 L 700 50 L 700 100"/>
+    <path d="M 50 750 L 100 750 L 100 700"/>
+    <path d="M 750 750 L 700 750 L 700 700"/>
+  </g>
+  
+  <!-- Subtle sparkle effects -->
+  <g fill="#C2A875" opacity="0.6">
+    <path d="M 600 250 L 605 260 L 610 250 L 605 240 Z"/>
+    <path d="M 200 550 L 204 558 L 208 550 L 204 542 Z"/>
+    <path d="M 650 500 L 654 508 L 658 500 L 654 492 Z"/>
+  </g>
+  
+  <!-- Abstract luxury elements -->
+  <ellipse cx="400" cy="650" rx="150" ry="30" fill="#F4EFE8" opacity="0.3"/>
+  
+  <!-- Gold accent lines -->
+  <line x1="100" y1="100" x2="200" y2="100" stroke="#C2A875" stroke-width="1" opacity="0.3"/>
+  <line x1="600" y1="700" x2="700" y2="700" stroke="#A88C5D" stroke-width="1" opacity="0.3"/>
+</svg>

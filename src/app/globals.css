@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+    /* Elegant Cream & Gold Palette */
+
+    /* Backgrounds */
+    --color-bg-main: #FAF7F2;
+    /* Soft Cream */
+    --color-bg-section: #FFFFFF;
+    /* Pure White */
+    --color-bg-alt: #F4EFE8;
+    /* Light Ivory */
+
+    /* Text Colors */
+    --color-text-primary: #2E2E2E;
+    /* Charcoal */
+    --color-text-secondary: #6B6B6B;
+    /* Medium Gray */
+    --color-text-muted: #9A948C;
+    /* Muted Gray */
+
+    /* Accent Colors */
+    --color-accent-primary: #C2A875;
+    /* Antique Gold */
+    --color-accent-hover: #A88C5D;
+    /* Darker Gold */
+
+    /* Borders & Dividers */
+    --color-border-light: #EAE4DA;
+    --color-divider: #E5DED3;
+
+    /* Semantic Color Mappings */
+    --color-primary: var(--color-bg-main);
+    --color-secondary: var(--color-accent-primary);
+    --color-accent: var(--color-accent-hover);
+    --color-text-main: var(--color-text-primary);
+
+    --font-serif: "Playfair Display", serif;
+    --font-sans: "Inter", sans-serif;
+}
+
+@layer components {
+    @keyframes marqueeScroll {
+        0% {
+            transform: translateX(0%);
+        }
+
+        100% {
+            transform: translateX(-50%);
+        }
+    }
+}
+
+@layer base {
+    button {
+        cursor: pointer;
+    }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
