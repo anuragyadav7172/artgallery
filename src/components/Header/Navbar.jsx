@@ -25,8 +25,8 @@ const Navbar = () => {
 
                     {/* Branding */}
                     <Link href="/" className="relative text-3xl font-serif font-bold text-text-main flex flex-col leading-none">
-                        <span>ODISHA</span>
-                        <span className="text-sm font-sans font-normal tracking-widest text-secondary">TRIBAL ART GALLERY</span>
+                        <span>ART</span>
+                        <span className="text-sm font-sans font-normal tracking-widest text-secondary">GALLERY</span>
                     </Link>
 
                     {/* Desktop Menu */}
@@ -57,9 +57,11 @@ const Navbar = () => {
                             )}
                         </Link>
 
-                        <button className="px-6 py-2 bg-secondary hover:bg-secondary/90 transition text-white rounded-full font-medium">
-                            Login
-                        </button>
+                        <Link href="/login">
+                            <button className="px-6 py-2 bg-secondary hover:bg-secondary/90 transition text-white rounded-full font-medium">
+                                Login
+                            </button>
+                        </Link>
                     </div>
 
                     {/* Mobile Menu Button */}
@@ -90,11 +92,11 @@ const Navbar = () => {
                         <Search size={18} className="text-secondary" />
                         <input className="w-full bg-transparent outline-none" type="text" placeholder="Search art..." value={search} onChange={(e) => setSearch(e.target.value)} />
                     </form>
-                    <button className="px-6 py-2 bg-secondary text-white rounded-full w-full">Login</button>
+                    <Link href="/login" onClick={() => setIsMenuOpen(false)}>
+                        <button className="px-6 py-2 bg-secondary text-white rounded-full w-full">Login</button>
+                    </Link>
                 </div>
             )}
-
-            <TribalBorder position="bottom" className="opacity-50" />
         </nav>
     )
 }

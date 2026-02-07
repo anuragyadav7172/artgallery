@@ -7,8 +7,8 @@ const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-serif"
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata = {
-    title: "Odisha Tribal Art Gallery",
-    description: "Authentic Tribal Art from Odisha",
+    title: "Art Gallery",
+    description: "Premium Art Gallery",
 };
 
 export default function RootLayout({ children }) {

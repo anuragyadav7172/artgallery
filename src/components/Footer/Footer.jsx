@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { TribalArtMarquee } from '@/components/TribalDecorations/TribalDecorations';
 import { tribalArtImages } from '@/assets/assets';
 
 const Footer = () => {
@@ -14,28 +13,28 @@ const Footer = () => {
 
     const linkSections = [
         {
-            title: "PRODUCTS",
+            title: "QUICK LINKS",
             links: [
-                { text: "Earphones", path: '/', icon: null },
-                { text: "Headphones", path: '/', icon: null },
-                { text: "Smartphones", path: '/', icon: null },
-                { text: "Laptops", path: '/', icon: null },
+                { text: "Shop", path: '/shop', icon: null },
+                { text: "Custom Orders", path: '/custom-orders', icon: null },
+                { text: "About Us", path: '/about', icon: null },
+                { text: "FAQ", path: '/faq', icon: null },
             ]
         },
         {
-            title: "WEBSITE?",
+            title: "CUSTOMER SERVICE",
             links: [
-                { text: "Home", path: '/', icon: null },
-                { text: "Privacy Policy", path: '/', icon: null },
-                { text: "Become Plus Member", path: '/pricing', icon: null },
-                { text: "Create Your Store", path: '/create-store', icon: null },
+                { text: "Contact Us", path: '/contact', icon: null },
+                { text: "Privacy Policy", path: '/privacy', icon: null },
+                { text: "Terms & Conditions", path: '/terms', icon: null },
+                { text: "Shipping Info", path: '/shipping', icon: null },
             ]
         },
         {
             title: "CONTACT",
             links: [
-                { text: "+1-212-456-7890", path: '/', icon: MailIcon },
-                { text: "contact@example.com", path: '/', icon: PhoneIcon },
+                { text: "+1-212-456-7890", path: '/', icon: PhoneIcon },
+                { text: "contact@artgallery.com", path: '/', icon: MailIcon },
                 { text: "794 Francisco, 94102", path: '/', icon: MapPinIcon }
             ]
         }
@@ -50,16 +49,14 @@ const Footer = () => {
 
     return (
         <footer className="bg-[#FAF7F2] border-t-2 border-[#C2A875]/20">
-            {/* Tribal Art Marquee */}
-            <TribalArtMarquee images={tribalArtImages} speed={25} />
-
             <div className="max-w-7xl mx-auto px-6 py-12">
                 <div className="flex flex-col md:flex-row items-start justify-between gap-10 py-10 border-b border-[#E5DED3] text-[#6B6B6B]">
                     <div>
-                        <Link href="/" className="text-4xl font-semibold text-[#2E2E2E]">
-                            <span className="text-[#C2A875]">go</span>cart<span className="text-[#C2A875] text-5xl leading-0">.</span>
+                        <Link href="/" className="relative text-3xl font-serif font-bold text-text-main flex flex-col leading-none">
+                            <span>ART</span>
+                            <span className="text-sm font-sans font-normal tracking-widest text-secondary">GALLERY</span>
                         </Link>
-                        <p className="max-w-[410px] mt-6 text-sm">Welcome to gocart, your ultimate destination for the latest and smartest gadgets. From smartphones and smartwatches to essential accessories, we bring you the best in innovation — all in one place.</p>
+                        <p className="max-w-[410px] mt-6 text-sm">Welcome to Art Gallery, your destination for exceptional artworks. From contemporary pieces to traditional art, we bring you the finest collection — curated with passion.</p>
                         <div className="flex items-center gap-3 mt-5">
                             {socialIcons.map((item, i) => (
                                 <Link href={item.link} key={i} className="flex items-center justify-center w-10 h-10 bg-[#F4EFE8] hover:scale-105 hover:border border-[#C2A875] transition rounded-full">
@@ -85,7 +82,7 @@ const Footer = () => {
                     </div>
                 </div>
                 <p className="py-4 text-sm text-[#9A948C]">
-                    Copyright 2025 © gocart All Right Reserved.
+                    Copyright 2025 © Art Gallery. All Rights Reserved.
                 </p>
             </div>
         </footer>

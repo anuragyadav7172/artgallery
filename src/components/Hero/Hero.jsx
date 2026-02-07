@@ -1,13 +1,26 @@
+"use client";
 
-'use client'
-import { ArrowRightIcon } from 'lucide-react'
-import React from 'react'
-import CategoriesMarquee from '@/components/CategoriesMarquee/CategoriesMarquee'
-import Link from 'next/link'
-import { TribalArtCorner } from '@/components/TribalDecorations/TribalDecorations'
-import { tribalArtImages } from '@/assets/assets'
+import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowRightIcon } from 'lucide-react';
+import CategoriesMarquee from '@/components/CategoriesMarquee/CategoriesMarquee';
+import { TribalArtCorner } from '@/components/TribalDecorations/TribalDecorations';
+import { tribalArtImages, angledSliderImages } from '@/assets/assets';
 
 const Hero = () => {
+    const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+    // Auto-change images every 4 seconds
+    useEffect(() => {
+        const timer = setInterval(() => {
+            setCurrentImageIndex((prev) => (prev + 1) % angledSliderImages.length);
+        }, 4000);
+
+        return () => clearInterval(timer);
+    }, []);
+
     return (
         <div className='mx-6'>
             <div className='relative flex flex-col md:flex-row items-center justify-between gap-8 max-w-7xl mx-auto my-10 bg-secondary/10 rounded-3xl p-8 md:p-16 overflow-hidden'>
@@ -44,12 +57,51 @@ const Hero = () => {
                     </div>
                 </div>
 
+                {/* Auto-Changing Images - No Visible Controls */}
                 <div className='flex-1 relative w-full flex justify-center'>
-                    {/* Decorative element */}
-                    <div className="relative w-full max-w-md aspect-square">
-                        <div className="absolute inset-0 bg-gradient-to-br from-secondary/20 via-accent/10 to-transparent rounded-3xl"></div>
-                        <div className="absolute inset-8 border-2 border-secondary/30 rounded-3xl"></div>
-                        <div className="absolute inset-16 border border-secondary/20 rounded-3xl"></div>
+                    <div className="relative w-full max-w-md aspect-square" style={{ perspective: '1200px' }}>
+                        {/* Image Container with 3D Effect */}
+                        <div
+                            className="relative w-full h-full rounded-3xl overflow-hidden bg-white transition-transform duration-500 hover:scale-105 border-4 border-secondary/20"
+                            style={{
+                                transform: 'rotateY(-5deg) rotateX(2deg)',
+                                boxShadow: '20px 20px 60px rgba(194, 168, 117, 0.3), -20px -20px 60px rgba(255, 255, 255, 0.5)',
+                                transformStyle: 'preserve-3d'
+                            }}
+                        >
+                            {/* Inner shadow for depth */}
+                            <div className="absolute inset-0 shadow-inner pointer-events-none z-20" style={{
+                                boxShadow: 'inset 0 0 30px rgba(0,0,0,0.1)'
+                            }}></div>
+
+                            {/* Auto-changing images with smooth transitions */}
+                            <AnimatePresence mode="wait">
+                                <motion.div
+                                    key={currentImageIndex}
+                                    initial={{ opacity: 0, scale: 1.1 }}
+                                    animate={{ opacity: 1, scale: 1 }}
+                                    exit={{ opacity: 0, scale: 0.9 }}
+                                    transition={{ duration: 0.8, ease: "easeInOut" }}
+                                    className="relative w-full h-full"
+                                >
+                                    <Image
+                                        src={angledSliderImages[currentImageIndex]}
+                                        alt={`Art piece ${currentImageIndex + 1}`}
+                                        fill
+                                        className="object-cover"
+                                        priority={currentImageIndex === 0}
+                                    />
+
+                                    {/* Subtle gradient overlay */}
+                                    <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-black/5 pointer-events-none"></div>
+                                </motion.div>
+                            </AnimatePresence>
+
+                            {/* 3D Frame highlight */}
+                            <div className="absolute inset-0 rounded-3xl pointer-events-none" style={{
+                                background: 'linear-gradient(135deg, rgba(255,255,255,0.3) 0%, transparent 50%, rgba(0,0,0,0.1) 100%)'
+                            }}></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -58,7 +110,7 @@ const Hero = () => {
                 <CategoriesMarquee />
             </div>
         </div>
-    )
-}
+    );
+};
 
-export default Hero
+export default Hero;

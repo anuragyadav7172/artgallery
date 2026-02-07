@@ -5,8 +5,8 @@
 
 const config = {
     app: {
-        name: 'Odisha Tribal Art Gallery',
-        description: 'Authentic Tribal Art from Odisha',
+        name: 'Art Gallery',
+        description: 'Premium Art Gallery',
         version: '1.0.0',
         port: process.env.PORT || 3000,
         env: process.env.NODE_ENV || 'development',

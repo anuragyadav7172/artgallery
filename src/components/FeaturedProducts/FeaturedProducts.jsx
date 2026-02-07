@@ -98,8 +98,8 @@ const FeaturedProducts = () => {
                     </motion.h2>
                 </div>
 
-                {/* Compact Product Grid */}
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                {/* Product Grid - 3 Columns */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {products.map((product, index) => (
                         <motion.div
                             key={product.id}
@@ -111,8 +111,8 @@ const FeaturedProducts = () => {
                             onMouseEnter={() => setHoveredId(product.id)}
                             onMouseLeave={() => setHoveredId(null)}
                         >
-                            {/* Compact Card */}
-                            <div className="relative bg-white rounded-xl overflow-hidden border border-[#EAE4DA] hover:border-[#C2A875] transition-all duration-300 hover:shadow-lg">
+                            {/* Card */}
+                            <div className="relative bg-white rounded-xl overflow-hidden border border-[#EAE4DA] hover:border-[#C2A875] transition-all duration-300 hover:shadow-xl">
 
                                 {/* Compact Image */}
                                 <div className="relative aspect-square overflow-hidden bg-[#F4EFE8]">
@@ -154,8 +154,8 @@ const FeaturedProducts = () => {
                                     </AnimatePresence>
                                 </div>
 
-                                {/* Compact Info */}
-                                <div className="p-3">
+                                {/* Info */}
+                                <div className="p-4">
                                     {/* Category - Small */}
                                     <p className="text-[9px] text-[#C2A875] font-bold tracking-wider uppercase mb-1">
                                         {product.category}
@@ -180,8 +180,8 @@ const FeaturedProducts = () => {
                                         </span>
                                     </div>
 
-                                    {/* Price - Compact */}
-                                    <div className="flex items-baseline gap-1.5">
+                                    {/* Price - Show on Hover */}
+                                    <div className="flex items-baseline gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                                         <span className="text-lg font-bold text-[#2E2E2E]">
                                             ${product.price}
                                         </span>
