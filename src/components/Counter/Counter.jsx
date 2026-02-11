@@ -1,5 +1,5 @@
 'use client'
-import { decrement, increment } from "@/store/features/cart/cartSlice";
+import { addToCart, removeFromCart } from "@/store/features/cart/cartSlice";
 import { useDispatch, useSelector } from "react-redux";
 
 const Counter = ({ productId }) => {

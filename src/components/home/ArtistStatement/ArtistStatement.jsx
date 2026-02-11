@@ -9,7 +9,7 @@ import { motion } from 'framer-motion';
  */
 const ArtistStatement = () => {
     return (
-        <div className="py-20 px-6 bg-white">
+        <div className="py-20 px-6">
             <div className="max-w-5xl mx-auto">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                     {/* Left Side - Image/Visual */}

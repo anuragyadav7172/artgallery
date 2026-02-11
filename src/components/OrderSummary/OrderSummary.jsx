@@ -31,30 +31,32 @@ const OrderSummary = ({ totalPrice, items }) => {
     }
 
     return (
-        <div className='w-full max-w-lg lg:max-w-[340px] bg-slate-50/30 border border-slate-200 text-slate-500 text-sm rounded-xl p-7'>
-            <h2 className='text-xl font-medium text-slate-600'>Payment Summary</h2>
-            <p className='text-slate-400 text-xs my-4'>Payment Method</p>
+        <div className='w-full max-w-lg lg:max-w-[340px] bg-white border border-border-light text-text-secondary text-sm rounded-xl p-7 shadow-sm'>
+            <h2 className='text-xl font-bold font-serif text-text-main mb-6'>Payment Summary</h2>
+
+            <p className='text-text-main/60 text-xs mb-3 font-semibold uppercase tracking-wider'>Payment Method</p>
+            <div className='flex gap-2 items-center mb-2'>
+                <input type="radio" id="COD" onChange={() => setPaymentMethod('COD')} checked={paymentMethod === 'COD'} className='accent-secondary w-4 h-4' />
+                <label htmlFor="COD" className='cursor-pointer text-text-main font-medium'>Cash on Delivery</label>
+            </div>
             <div className='flex gap-2 items-center'>
-                <input type="radio" id="COD" onChange={() => setPaymentMethod('COD')} checked={paymentMethod === 'COD'} className='accent-gray-500' />
-                <label htmlFor="COD" className='cursor-pointer'>COD</label>
+                <input type="radio" id="STRIPE" name='payment' onChange={() => setPaymentMethod('STRIPE')} checked={paymentMethod === 'STRIPE'} className='accent-secondary w-4 h-4' />
+                <label htmlFor="STRIPE" className='cursor-pointer text-text-main font-medium'>Stripe Payment</label>
             </div>
-            <div className='flex gap-2 items-center mt-1'>
-                <input type="radio" id="STRIPE" name='payment' onChange={() => setPaymentMethod('STRIPE')} checked={paymentMethod === 'STRIPE'} className='accent-gray-500' />
-                <label htmlFor="STRIPE" className='cursor-pointer'>Stripe Payment</label>
-            </div>
-            <div className='my-4 py-4 border-y border-slate-200 text-slate-400'>
-                <p>Address</p>
+
+            <div className='my-6 py-6 border-y border-border-light'>
+                <p className='text-text-main/60 text-xs mb-3 font-semibold uppercase tracking-wider'>Shipping Address</p>
                 {
                     selectedAddress ? (
-                        <div className='flex gap-2 items-center'>
-                            <p>{selectedAddress.name}, {selectedAddress.city}, {selectedAddress.state}, {selectedAddress.zip}</p>
-                            <SquarePenIcon onClick={() => setSelectedAddress(null)} className='cursor-pointer' size={18} />
+                        <div className='flex gap-2 items-start justify-between bg-bg-alt p-3 rounded-lg border border-border-light'>
+                            <p className="text-text-main">{selectedAddress.name}, {selectedAddress.city}, {selectedAddress.state}, {selectedAddress.zip}</p>
+                            <SquarePenIcon onClick={() => setSelectedAddress(null)} className='cursor-pointer text-secondary hover:text-accent shrink-0' size={18} />
                         </div>
                     ) : (
                         <div>
                             {
                                 addressList.length > 0 && (
-                                    <select className='border border-slate-400 p-2 w-full my-3 outline-none rounded' onChange={(e) => setSelectedAddress(addressList[e.target.value])} >
+                                    <select className='border border-border-light focus:border-secondary p-2.5 w-full mb-3 outline-none rounded-lg bg-white text-text-main' onChange={(e) => setSelectedAddress(addressList[e.target.value])} >
                                         <option value="">Select Address</option>
                                         {
                                             addressList.map((address, index) => (
@@ -64,44 +66,53 @@ const OrderSummary = ({ totalPrice, items }) => {
                                     </select>
                                 )
                             }
-                            <button className='flex items-center gap-1 text-slate-600 mt-1' onClick={() => setShowAddressModal(true)} >Add Address <PlusIcon size={18} /></button>
+                            <button className='flex items-center gap-1 text-secondary hover:text-accent font-medium transition-colors' onClick={() => setShowAddressModal(true)} >
+                                <PlusIcon size={18} /> Add New Address
+                            </button>
                         </div>
                     )
                 }
             </div>
-            <div className='pb-4 border-b border-slate-200'>
-                <div className='flex justify-between'>
-                    <div className='flex flex-col gap-1 text-slate-400'>
+
+            <div className='pb-6 border-b border-border-light'>
+                <div className='flex justify-between mb-2'>
+                    <div className='flex flex-col gap-2 text-text-secondary'>
                         <p>Subtotal:</p>
                         <p>Shipping:</p>
-                        {coupon && <p>Coupon:</p>}
+                        {coupon && <p className="text-secondary font-medium">Coupon:</p>}
                     </div>
-                    <div className='flex flex-col gap-1 font-medium text-right'>
+                    <div className='flex flex-col gap-2 font-medium text-right text-text-main'>
                         <p>{currency}{totalPrice.toLocaleString()}</p>
-                        <p>Free</p>
-                        {coupon && <p>{`-${currency}${(coupon.discount / 100 * totalPrice).toFixed(2)}`}</p>}
+                        <p className="text-green-600">Free</p>
+                        {coupon && <p className="text-secondary">{`-${currency}${(coupon.discount / 100 * totalPrice).toFixed(2)}`}</p>}
                     </div>
                 </div>
                 {
                     !coupon ? (
-                        <form onSubmit={e => toast.promise(handleCouponCode(e), { loading: 'Checking Coupon...' })} className='flex justify-center gap-3 mt-3'>
-                            <input onChange={(e) => setCouponCodeInput(e.target.value)} value={couponCodeInput} type="text" placeholder='Coupon Code' className='border border-slate-400 p-1.5 rounded w-full outline-none' />
-                            <button className='bg-slate-600 text-white px-3 rounded hover:bg-slate-800 active:scale-95 transition-all'>Apply</button>
+                        <form onSubmit={e => toast.promise(handleCouponCode(e), { loading: 'Checking Coupon...' })} className='flex gap-2 mt-4'>
+                            <input onChange={(e) => setCouponCodeInput(e.target.value)} value={couponCodeInput} type="text" placeholder='Coupon Code' className='border border-border-light focus:border-secondary p-2 rounded-lg w-full outline-none text-text-main placeholder-text-main/40' />
+                            <button className='bg-text-main text-white px-4 rounded-lg hover:bg-black transition-colors'>Apply</button>
                         </form>
                     ) : (
-                        <div className='w-full flex items-center justify-center gap-2 text-xs mt-2'>
-                            <p>Code: <span className='font-semibold ml-1'>{coupon.code.toUpperCase()}</span></p>
-                            <p>{coupon.description}</p>
-                            <XIcon size={18} onClick={() => setCoupon('')} className='hover:text-red-700 transition cursor-pointer' />
+                        <div className='w-full flex items-center justify-between bg-bg-alt p-2 rounded-lg text-sm mt-3 border border-border-light'>
+                            <div>
+                                <p className='font-bold text-secondary'>{coupon.code.toUpperCase()}</p>
+                                <p className="text-xs text-text-secondary">{coupon.description}</p>
+                            </div>
+                            <XIcon size={18} onClick={() => setCoupon('')} className='text-text-secondary hover:text-red-500 transition cursor-pointer' />
                         </div>
                     )
                 }
             </div>
-            <div className='flex justify-between py-4'>
-                <p>Total:</p>
-                <p className='font-medium text-right'>{currency}{coupon ? (totalPrice - (coupon.discount / 100 * totalPrice)).toFixed(2) : totalPrice.toLocaleString()}</p>
+
+            <div className='flex justify-between py-6 items-end'>
+                <p className="text-text-main font-bold text-lg font-serif">Total:</p>
+                <p className='font-bold text-2xl font-serif text-secondary'>{currency}{coupon ? (totalPrice - (coupon.discount / 100 * totalPrice)).toFixed(2) : totalPrice.toLocaleString()}</p>
             </div>
-            <button onClick={e => toast.promise(handlePlaceOrder(e), { loading: 'placing Order...' })} className='w-full bg-slate-700 text-white py-2.5 rounded hover:bg-slate-900 active:scale-95 transition-all'>Place Order</button>
+
+            <button onClick={e => toast.promise(handlePlaceOrder(e), { loading: 'placing Order...' })} className='w-full bg-secondary text-text-main py-3.5 rounded-full font-bold hover:bg-accent active:scale-95 transition-all shadow-lg hover:shadow-xl'>
+                Place Order
+            </button>
 
             {showAddressModal && <AddressModal setShowAddressModal={setShowAddressModal} />}
 

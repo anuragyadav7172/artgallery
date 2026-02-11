@@ -47,58 +47,85 @@ export default function Cart() {
     }, [cartItems, products]);
 
     return cartArray.length > 0 ? (
-        <div className="min-h-screen mx-6 text-slate-800">
+        <div className="min-h-screen mx-6 text-text-main pb-20">
 
-            <div className="max-w-7xl mx-auto ">
+            <div className="max-w-7xl mx-auto">
                 {/* Title */}
-                <PageTitle heading="My Cart" text="items in your cart" linkText="Add more" />
+                <PageTitle heading="My Cart" text="items in your collection" linkText="Continue Shopping" path="/shop" />
 
-                <div className="flex items-start justify-between gap-5 max-lg:flex-col">
+                <div className="flex items-start justify-between gap-8 max-lg:flex-col mt-8">
 
-                    <table className="w-full max-w-4xl text-slate-600 table-auto">
-                        <thead>
-                            <tr className="max-sm:text-sm">
-                                <th className="text-left">Product</th>
-                                <th>Quantity</th>
-                                <th>Total Price</th>
-                                <th className="max-md:hidden">Remove</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {
-                                cartArray.map((item, index) => (
-                                    <tr key={index} className="space-x-2">
-                                        <td className="flex gap-3 my-4">
-                                            <div className="flex gap-3 items-center justify-center bg-slate-100 size-18 rounded-md">
-                                                <Image src={item.images[0]} className="h-14 w-auto" alt="" width={45} height={45} />
-                                            </div>
-                                            <div>
-                                                <p className="max-sm:text-sm">{item.name}</p>
-                                                <p className="text-xs text-slate-500">{item.category}</p>
-                                                <p>{currency}{item.price}</p>
-                                            </div>
-                                        </td>
-                                        <td className="text-center">
-                                            <Counter productId={item.id} />
-                                        </td>
-                                        <td className="text-center">{currency}{(item.price * item.quantity).toLocaleString()}</td>
-                                        <td className="text-center max-md:hidden">
-                                            <button onClick={() => handleDeleteItemFromCart(item.id)} className=" text-red-500 hover:bg-red-50 p-2.5 rounded-full active:scale-95 transition-all">
-                                                <Trash2Icon size={18} />
-                                            </button>
-                                        </td>
-                                    </tr>
-                                ))
-                            }
-                        </tbody>
-                    </table>
+                    <div className="w-full max-w-4xl overflow-x-auto">
+                        <table className="w-full text-text-secondary table-auto border-collapse">
+                            <thead>
+                                <tr className="border-b border-border-light text-left text-xs font-bold uppercase tracking-wider text-text-main/60">
+                                    <th className="pb-4 pl-2 font-sans">Product</th>
+                                    <th className="pb-4 text-center font-sans">Quantity</th>
+                                    <th className="pb-4 text-center font-sans">Price</th>
+                                    <th className="pb-4 text-center max-md:hidden font-sans">Remove</th>
+                                </tr>
+                            </thead>
+                            <tbody className="divide-y divide-border-light">
+                                {
+                                    cartArray.map((item, index) => (
+                                        <tr key={index} className="group">
+                                            <td className="py-6 pl-2">
+                                                <div className="flex gap-4 items-center">
+                                                    <div className="flex items-center justify-center bg-bg-alt border border-border-light size-20 rounded-lg shrink-0 overflow-hidden">
+                                                        <Image src={item.images[0]} className="h-full w-full object-cover group-hover:scale-110 transition-transform duration-500" alt={item.name} width={80} height={80} />
+                                                    </div>
+                                                    <div>
+                                                        <h3 className="font-serif font-bold text-text-main text-lg leading-tight mb-1">{item.name}</h3>
+                                                        <p className="text-xs text-secondary font-medium uppercase tracking-wide mb-1">{item.category}</p>
+                                                        <p className="text-text-main font-bold font-serif md:hidden">{currency}{item.price}</p>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td className="py-6 text-center align-middle">
+                                                <div className="inline-flex justify-center">
+                                                    <Counter productId={item.id} />
+                                                </div>
+                                            </td>
+                                            <td className="py-6 text-center align-middle font-bold text-text-main font-serif">
+                                                {currency}{(item.price * item.quantity).toLocaleString()}
+                                            </td>
+                                            <td className="py-6 text-center align-middle max-md:hidden">
+                                                <button onClick={() => handleDeleteItemFromCart(item.id)} className="text-text-secondary hover:text-red-500 p-2 rounded-full hover:bg-red-50 transition-all" title="Remove Item">
+                                                    <Trash2Icon size={18} />
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    ))
+                                }
+                            </tbody>
+                        </table>
+
+                        {/* Mobile Remove Button (visible only on small screens) */}
+                        <div className="md:hidden flex flex-col gap-4 mt-4">
+                            {cartArray.map(item => (
+                                <div key={item.id} className="flex justify-end border-b border-border-light pb-2">
+                                    <button onClick={() => handleDeleteItemFromCart(item.id)} className="flex items-center gap-2 text-xs text-red-500 font-medium">
+                                        <Trash2Icon size={14} /> Remove {item.name}
+                                    </button>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
                     <OrderSummary totalPrice={totalPrice} items={cartArray} />
                 </div>
             </div>
         </div>
     ) : (
-        <div className="min-h-[80vh] mx-6 flex items-center justify-center text-slate-400">
-            <h1 className="text-2xl sm:text-4xl font-semibold">Your cart is empty</h1>
+        <div className="min-h-[60vh] mx-6 flex flex-col items-center justify-center text-center">
+            <div className="bg-bg-alt p-8 rounded-full mb-6">
+                <p className="text-6xl">🛒</p>
+            </div>
+            <h1 className="text-3xl md:text-4xl font-serif font-bold text-text-main mb-4">Your cart is empty</h1>
+            <p className="text-text-secondary mb-8 max-w-md">Looks like you haven't added any art pieces to your collection yet.</p>
+            <a href="/shop" className="px-8 py-3 bg-secondary text-white rounded-full font-bold hover:bg-accent transition-all shadow-lg hover:shadow-xl">
+                Start Exploring
+            </a>
         </div>
     )
 }

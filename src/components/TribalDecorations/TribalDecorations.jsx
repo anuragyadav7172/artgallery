@@ -52,26 +52,36 @@ export const FloatingTribalArt = ({ images, className = "" }) => {
  * Tribal Art Border
  * Creates a decorative border using tribal art images
  */
-export const TribalArtBorder = ({ images, position = "top", className = "" }) => {
+export const TribalArtBorder = ({ images, position = "top", isFixed = false, size = 60, className = "" }) => {
+    const positionClass = isFixed ? "fixed" : "absolute";
     const borderClasses = {
-        top: "top-0 left-0 right-0 h-24 border-b-2 border-[#C2A875]/20",
-        bottom: "bottom-0 left-0 right-0 h-24 border-t-2 border-[#C2A875]/20",
-        left: "left-0 top-0 bottom-0 w-24 border-r-2 border-[#C2A875]/20",
-        right: "right-0 top-0 bottom-0 w-24 border-l-2 border-[#C2A875]/20",
+        top: "top-0 left-0 right-0 h-24",
+        bottom: "bottom-0 left-0 right-0 h-24",
+        left: "left-0 top-0 bottom-0 w-24",
+        right: "right-0 top-0 bottom-0 w-24",
     };
 
+    const getRotation = () => {
+        if (position === 'left') return 90;
+        if (position === 'right') return 270;
+        return 0; // default for top/bottom
+    };
+    const baseRotation = getRotation();
     const isHorizontal = position === 'top' || position === 'bottom';
 
     return (
-        <div className={`absolute ${borderClasses[position]} bg-gradient-to-${isHorizontal ? 'b' : 'r'} from-[#FAF7F2] to-transparent overflow-hidden ${className}`}>
-            <div className={`flex ${isHorizontal ? 'flex-row' : 'flex-col'} items-center justify-around h-full w-full p-2`}>
+        <div className={`${positionClass} ${borderClasses[position]} bg-gradient-to-${isHorizontal ? 'b' : 'r'} from-[#FAF7F2] to-transparent overflow-hidden ${className}`}>
+            <div className={`flex ${isHorizontal ? 'flex-row' : 'flex-col'} items-center justify-center gap-8 h-full w-full p-2`}>
                 {images.map((image, index) => (
                     <motion.div
                         key={index}
-                        className="opacity-30"
+                        className="opacity-40"
+                        initial={{ rotate: baseRotation }}
                         animate={{
                             scale: [1, 1.1, 1],
+                            rotate: baseRotation
                         }}
+                        whileHover={{ scale: 1.3, rotate: baseRotation + 15, opacity: 1 }}
                         transition={{
                             duration: 3,
                             delay: index * 0.5,
@@ -82,8 +92,8 @@ export const TribalArtBorder = ({ images, position = "top", className = "" }) =>
                         <Image
                             src={image}
                             alt={`Border decoration ${index + 1}`}
-                            width={60}
-                            height={60}
+                            width={size}
+                            height={size}
                             className="object-contain"
                         />
                     </motion.div>

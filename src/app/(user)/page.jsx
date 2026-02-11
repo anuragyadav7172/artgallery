@@ -14,7 +14,7 @@ import { tribalArtImages } from '@/assets/assets';
 export default function Home() {
     return (
         <div className="relative">
-            <FloatingArt images={tribalArtImages} />
+            {/* <FloatingArt images={tribalArtImages} /> */}
             <Hero />
 
             <FeaturedProducts />
@@ -33,7 +33,7 @@ export default function Home() {
             <ArtDivider image={tribalArtImages[4]} />
 
             <CollectorReviews />
-            <ArtDivider />
+            <ArtDivider image={tribalArtImages[0]} />
 
             <GalleryProcess />
         </div>

@@ -4,12 +4,16 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRightIcon } from 'lucide-react';
+import { ArrowRightIcon, ShoppingCart } from 'lucide-react';
 import CategoriesMarquee from '@/components/CategoriesMarquee/CategoriesMarquee';
-import { TribalArtCorner } from '@/components/TribalDecorations/TribalDecorations';
 import { tribalArtImages, angledSliderImages } from '@/assets/assets';
+import { useDispatch, useSelector } from 'react-redux';
+import { addToCart } from '@/store/features/cart/cartSlice';
+import toast from 'react-hot-toast';
 
 const Hero = () => {
+    const dispatch = useDispatch();
+    const products = useSelector(state => state.product.list);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
     // Auto-change images every 4 seconds
@@ -25,16 +29,12 @@ const Hero = () => {
         <div className='mx-6'>
             <div className='relative flex flex-col md:flex-row items-center justify-between gap-8 max-w-7xl mx-auto my-10 bg-secondary/10 rounded-3xl p-8 md:p-16 overflow-hidden'>
 
-                {/* Tribal Art Corner Decorations */}
-                <TribalArtCorner image={tribalArtImages[0]} corner="top-left" size={100} />
-                <TribalArtCorner image={tribalArtImages[1]} corner="bottom-right" size={100} />
-
                 {/* Background Pattern Hint */}
                 <div className="absolute top-0 right-0 w-64 h-64 bg-secondary/20 rounded-full blur-3xl -z-10"></div>
                 <div className="absolute bottom-0 left-0 w-64 h-64 bg-accent/20 rounded-full blur-3xl -z-10"></div>
 
                 <div className='flex-1 space-y-6 z-10'>
-                    <span className='inline-block px-4 py-1.5 rounded-full bg-secondary text-white text-xs font-semibold tracking-wide'>
+                    <span className='inline-block px-4 py-1.5 rounded-full bg-secondary text-text-main text-xs font-semibold tracking-wide'>
                         PREMIUM SHOPPING
                     </span>
                     <h1 className='text-4xl md:text-6xl font-serif font-bold text-text-main leading-tight'>
@@ -45,7 +45,7 @@ const Hero = () => {
                     </p>
                     <div className="flex gap-4">
                         <Link href="/shop">
-                            <button className='bg-secondary text-white px-8 py-3 rounded-full font-medium hover:bg-accent transition flex items-center gap-2'>
+                            <button className='bg-secondary text-text-main px-8 py-3 rounded-full font-medium hover:bg-accent transition flex items-center gap-2'>
                                 Explore Collection <ArrowRightIcon size={20} />
                             </button>
                         </Link>
@@ -93,7 +93,9 @@ const Hero = () => {
                                     />
 
                                     {/* Subtle gradient overlay */}
-                                    <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-black/5 pointer-events-none"></div>
+                                    <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-black/30 pointer-events-none"></div>
+
+
                                 </motion.div>
                             </AnimatePresence>
 

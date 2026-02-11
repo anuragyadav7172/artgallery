@@ -9,6 +9,7 @@ import Image from "next/image";
 import Counter from "@/components/Counter/Counter";
 import { useDispatch, useSelector } from "react-redux";
 import TribalBorder from "@/components/TribalBorder/TribalBorder";
+import toast from "react-hot-toast";
 
 const ProductDetails = ({ product }) => {
 
@@ -24,6 +25,7 @@ const ProductDetails = ({ product }) => {
 
     const addToCartHandler = () => {
         dispatch(addToCart({ productId }))
+        toast.success("Added to cart")
     }
 
     const averageRating = product.rating.reduce((acc, item) => acc + item.rating, 0) / product.rating.length;
@@ -60,9 +62,9 @@ const ProductDetails = ({ product }) => {
                 </div>
 
                 <div className="flex items-baseline gap-3">
-                    <p className="text-3xl font-bold text-secondary font-serif"> {currency}{product.price} </p>
+                    <p className="text-3xl font-bold text-secondary font-serif"> {currency}{product.price.toLocaleString('en-IN')} </p>
                     {product.mrp > product.price && (
-                        <p className="text-xl text-text-main/40 line-through font-serif">{currency}{product.mrp}</p>
+                        <p className="text-xl text-text-main/40 line-through font-serif">{currency}{product.mrp.toLocaleString('en-IN')}</p>
                     )}
                     {product.mrp > product.price && (
                         <span className="text-xs font-bold bg-accent/20 text-accent px-2 py-1 rounded-full">
