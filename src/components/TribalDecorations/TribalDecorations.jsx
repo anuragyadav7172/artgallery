@@ -10,11 +10,11 @@ import { motion } from 'framer-motion';
  */
 export const FloatingTribalArt = ({ images, className = "" }) => {
     const positions = [
-        { top: '10%', left: '5%', delay: 0, duration: 20 },
-        { top: '60%', right: '8%', delay: 2, duration: 25 },
-        { top: '30%', right: '15%', delay: 4, duration: 22 },
-        { top: '75%', left: '10%', delay: 1, duration: 23 },
-        { top: '45%', left: '12%', delay: 3, duration: 21 },
+        { top: '5%', left: '2%', delay: 0, duration: 25, rotation: 15 },
+        { top: '20%', right: '5%', delay: 2, duration: 28, rotation: -10 },
+        { top: '45%', left: '12%', delay: 4, duration: 30, rotation: 5 },
+        { top: '65%', right: '8%', delay: 1.5, duration: 24, rotation: -20 },
+        { top: '85%', left: '5%', delay: 3, duration: 26, rotation: 10 },
     ];
 
     return (
@@ -22,7 +22,7 @@ export const FloatingTribalArt = ({ images, className = "" }) => {
             {images.slice(0, 5).map((image, index) => (
                 <motion.div
                     key={index}
-                    className="absolute opacity-10"
+                    className="absolute opacity-70"
                     style={positions[index]}
                     animate={{
                         y: [0, -30, 0],
@@ -38,8 +38,8 @@ export const FloatingTribalArt = ({ images, className = "" }) => {
                     <Image
                         src={image}
                         alt={`Tribal decoration ${index + 1}`}
-                        width={150}
-                        height={150}
+                        width={200}
+                        height={200}
                         className="object-contain"
                     />
                 </motion.div>
@@ -50,50 +50,68 @@ export const FloatingTribalArt = ({ images, className = "" }) => {
 
 /**
  * Tribal Art Border
- * Creates a decorative border using tribal art images
+ * Creates a decorative border using tribal art images that fill the full page height.
+ * The `size` prop controls the WIDTH of the border strip.
  */
-export const TribalArtBorder = ({ images, position = "top", isFixed = false, size = 60, className = "" }) => {
+export const TribalArtBorder = ({ images, position = "top", isFixed = false, size = 80, className = "" }) => {
     const positionClass = isFixed ? "fixed" : "absolute";
-    const borderClasses = {
-        top: "top-0 left-0 right-0 h-24",
-        bottom: "bottom-0 left-0 right-0 h-24",
-        left: "left-0 top-0 bottom-0 w-24",
-        right: "right-0 top-0 bottom-0 w-24",
-    };
+    const isLeft = position === "left";
+    const isRight = position === "right";
+    const isVertical = isLeft || isRight;
 
-    const getRotation = () => {
-        if (position === 'left') return 90;
-        if (position === 'right') return 270;
-        return 0; // default for top/bottom
-    };
-    const baseRotation = getRotation();
-    const isHorizontal = position === 'top' || position === 'bottom';
+    if (isVertical) {
+        return (
+            <div
+                className={`${positionClass} ${isLeft ? 'left-0' : 'right-0'} top-0 bottom-0 ${className}`}
+                style={{ width: size }}
+            >
+                <div className="flex flex-col items-center justify-between h-full w-full py-4 gap-2">
+                    {images.map((image, index) => (
+                        <motion.div
+                            key={index}
+                            className="relative flex-1 w-full"
+                            initial={{ rotate: isLeft ? 15 : -15 }}
+                            animate={{ rotate: isLeft ? 15 : -15 }}
+                            transition={{ duration: 0 }}
+                        >
+                            <Image
+                                src={image}
+                                alt={`Border decoration ${index + 1}`}
+                                fill
+                                sizes={`${size}px`}
+                                className="object-contain"
+                                style={{
+                                    transform: isRight ? 'scaleX(-1)' : 'none',
+                                }}
+                            />
+                        </motion.div>
+                    ))}
+                </div>
+            </div>
+        );
+    }
 
+    // Horizontal borders
+    const isTop = position === "top";
     return (
-        <div className={`${positionClass} ${borderClasses[position]} bg-gradient-to-${isHorizontal ? 'b' : 'r'} from-[#FAF7F2] to-transparent overflow-hidden ${className}`}>
-            <div className={`flex ${isHorizontal ? 'flex-row' : 'flex-col'} items-center justify-center gap-8 h-full w-full p-2`}>
+        <div
+            className={`${positionClass} ${isTop ? 'top-0' : 'bottom-0'} left-0 right-0 ${className}`}
+            style={{ height: size }}
+        >
+            <div className="flex flex-row items-center justify-between h-full w-full px-4 gap-2">
                 {images.map((image, index) => (
                     <motion.div
                         key={index}
-                        className="opacity-40"
-                        initial={{ rotate: baseRotation }}
-                        animate={{
-                            scale: [1, 1.1, 1],
-                            rotate: baseRotation
-                        }}
-                        whileHover={{ scale: 1.3, rotate: baseRotation + 15, opacity: 1 }}
-                        transition={{
-                            duration: 3,
-                            delay: index * 0.5,
-                            repeat: Infinity,
-                            ease: "easeInOut"
-                        }}
+                        className="relative flex-1 h-full"
+                        initial={{ rotate: 15 }}
+                        animate={{ rotate: 15 }}
+                        transition={{ duration: 0 }}
                     >
                         <Image
                             src={image}
                             alt={`Border decoration ${index + 1}`}
-                            width={size}
-                            height={size}
+                            fill
+                            sizes="20vw"
                             className="object-contain"
                         />
                     </motion.div>

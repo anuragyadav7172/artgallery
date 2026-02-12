@@ -54,6 +54,20 @@ export const angledSliderImages = [
     AngledSlider6
 ]
 
+import brush1 from "./brush1.png"
+import brush2 from "./brush2.png"
+import brush3 from "./brush3.png"
+import brush4 from "./brush4.png"
+import brush5 from "./brush5.png"
+
+export const brushImages = [
+    brush1,
+    brush2,
+    brush3,
+    brush4,
+    brush5
+]
+
 export const tribalArtImages = [
     test1,
     test2,

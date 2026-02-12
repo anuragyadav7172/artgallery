@@ -1,18 +1,29 @@
 
 'use client'
-import { Search, ShoppingCart, Menu, X, User } from "lucide-react";
+import { Search, ShoppingCart, Menu, X, User, LogOut, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, useEffect } from "react";
-import { useSelector } from "react-redux";
+import { useState, useEffect, useRef } from "react";
+import { useSelector, useDispatch } from "react-redux";
 import { motion, AnimatePresence } from "framer-motion";
+import { initializeAuth, logout } from "@/store/features/auth/authSlice";
+import { toast } from "react-toastify";
 
 const Navbar = () => {
     const router = useRouter();
+    const dispatch = useDispatch();
     const [search, setSearch] = useState('');
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
+    const [isProfileOpen, setIsProfileOpen] = useState(false);
+    const profileRef = useRef(null);
     const cartCount = useSelector(state => state.cart.total);
+    const { user, isAuthenticated } = useSelector(state => state.auth);
+
+    // Initialize auth from localStorage
+    useEffect(() => {
+        dispatch(initializeAuth());
+    }, [dispatch]);
 
     // Handle scroll effect
     useEffect(() => {
@@ -28,11 +39,32 @@ const Navbar = () => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
+    // Close profile dropdown on outside click
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (profileRef.current && !profileRef.current.contains(event.target)) {
+                setIsProfileOpen(false);
+            }
+        };
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => document.removeEventListener("mousedown", handleClickOutside);
+    }, []);
+
     const handleSearch = (e) => {
         e.preventDefault();
         if (search.trim()) {
             router.push(`/shop?search=${search}`);
         }
+    };
+
+    const handleLogout = () => {
+        localStorage.removeItem("microfinancetoken");
+        localStorage.removeItem("userData");
+        dispatch(logout());
+        setIsProfileOpen(false);
+        setIsMenuOpen(false);
+        toast.success("Logged out successfully");
+        router.push("/login");
     };
 
     const navLinks = [
@@ -41,6 +73,8 @@ const Navbar = () => {
         { name: "Custom Orders", path: "/custom-orders" },
         { name: "About", path: "/about" },
     ];
+
+    const userInitial = user?.fullName?.charAt(0)?.toUpperCase() || "U";
 
     return (
         <motion.nav
@@ -108,9 +142,80 @@ const Navbar = () => {
                                     )}
                                 </Link>
 
-                                <Link href="/login" className="p-2 hover:bg-[#C2A875]/10 rounded-full transition-colors">
-                                    <User size={20} />
-                                </Link>
+                                {/* Auth: Profile Dropdown or Login */}
+                                {isAuthenticated ? (
+                                    <div className="relative" ref={profileRef}>
+                                        <button
+                                            onClick={() => setIsProfileOpen(!isProfileOpen)}
+                                            className="flex items-center gap-1.5 p-1 hover:bg-[#C2A875]/10 rounded-full transition-colors"
+                                        >
+                                            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#C2A875] to-[#A88C5D] flex items-center justify-center text-white text-sm font-bold shadow-sm">
+                                                {userInitial}
+                                            </div>
+                                            <ChevronDown size={14} className={`text-[#2E2E2E]/60 transition-transform duration-200 ${isProfileOpen ? 'rotate-180' : ''}`} />
+                                        </button>
+
+                                        <AnimatePresence>
+                                            {isProfileOpen && (
+                                                <motion.div
+                                                    initial={{ opacity: 0, y: 8, scale: 0.95 }}
+                                                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                                                    exit={{ opacity: 0, y: 8, scale: 0.95 }}
+                                                    transition={{ duration: 0.15 }}
+                                                    className="absolute right-0 mt-2 w-64 bg-white rounded-2xl shadow-xl border border-[#EAE4DA] overflow-hidden z-50"
+                                                >
+                                                    {/* User Info */}
+                                                    <div className="px-4 py-3.5 border-b border-[#EAE4DA] bg-gradient-to-r from-[#FAF7F2] to-white">
+                                                        <div className="flex items-center gap-3">
+                                                            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#C2A875] to-[#A88C5D] flex items-center justify-center text-white font-bold font-serif shadow-sm">
+                                                                {userInitial}
+                                                            </div>
+                                                            <div className="flex-1 min-w-0">
+                                                                <p className="text-sm font-semibold text-[#2E2E2E] truncate">{user?.fullName || "User"}</p>
+                                                                <p className="text-xs text-[#6B6B6B] truncate">{user?.email || user?.phoneNumber || ""}</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    {/* Menu Items */}
+                                                    <div className="py-2">
+                                                        <Link
+                                                            href="/profile"
+                                                            onClick={() => setIsProfileOpen(false)}
+                                                            className="flex items-center gap-3 px-4 py-2.5 text-sm text-[#2E2E2E] hover:bg-[#FAF7F2] transition-colors"
+                                                        >
+                                                            <User size={16} className="text-[#C2A875]" />
+                                                            My Profile
+                                                        </Link>
+                                                        <Link
+                                                            href="/orders"
+                                                            onClick={() => setIsProfileOpen(false)}
+                                                            className="flex items-center gap-3 px-4 py-2.5 text-sm text-[#2E2E2E] hover:bg-[#FAF7F2] transition-colors"
+                                                        >
+                                                            <ShoppingCart size={16} className="text-[#C2A875]" />
+                                                            My Orders
+                                                        </Link>
+                                                    </div>
+
+                                                    {/* Logout */}
+                                                    <div className="border-t border-[#EAE4DA] py-2">
+                                                        <button
+                                                            onClick={handleLogout}
+                                                            className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors"
+                                                        >
+                                                            <LogOut size={16} />
+                                                            Sign Out
+                                                        </button>
+                                                    </div>
+                                                </motion.div>
+                                            )}
+                                        </AnimatePresence>
+                                    </div>
+                                ) : (
+                                    <Link href="/login" className="p-2 hover:bg-[#C2A875]/10 rounded-full transition-colors">
+                                        <User size={20} />
+                                    </Link>
+                                )}
                             </div>
                         </div>
                     </div>
@@ -167,11 +272,52 @@ const Navbar = () => {
                                 />
                             </form>
 
-                            <Link href="/login" onClick={() => setIsMenuOpen(false)} className="mt-2">
-                                <button className="w-full py-3 bg-[#2E2E2E] text-[#FAF7F2] rounded-xl font-medium hover:bg-[#2E2E2E]/90 transition-colors">
-                                    Login / Sign Up
-                                </button>
-                            </Link>
+                            {/* Mobile Auth Section */}
+                            {isAuthenticated ? (
+                                <div className="mt-2 space-y-2">
+                                    {/* User Info Card */}
+                                    <div className="flex items-center gap-3 bg-white border border-[#EAE4DA] p-3 rounded-xl">
+                                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#C2A875] to-[#A88C5D] flex items-center justify-center text-white font-bold font-serif shadow-sm">
+                                            {userInitial}
+                                        </div>
+                                        <div className="flex-1 min-w-0">
+                                            <p className="text-sm font-semibold text-[#2E2E2E] truncate">{user?.fullName || "User"}</p>
+                                            <p className="text-xs text-[#6B6B6B] truncate">{user?.email || user?.phoneNumber || ""}</p>
+                                        </div>
+                                    </div>
+
+                                    <Link
+                                        href="/profile"
+                                        onClick={() => setIsMenuOpen(false)}
+                                        className="flex items-center gap-3 bg-white border border-[#EAE4DA] p-3 rounded-xl hover:bg-[#FAF7F2] transition-colors"
+                                    >
+                                        <User size={18} className="text-[#C2A875]" />
+                                        <span className="text-sm font-medium text-[#2E2E2E]">My Profile</span>
+                                    </Link>
+
+                                    <Link
+                                        href="/orders"
+                                        onClick={() => setIsMenuOpen(false)}
+                                        className="flex items-center gap-3 bg-white border border-[#EAE4DA] p-3 rounded-xl hover:bg-[#FAF7F2] transition-colors"
+                                    >
+                                        <ShoppingCart size={18} className="text-[#C2A875]" />
+                                        <span className="text-sm font-medium text-[#2E2E2E]">My Orders</span>
+                                    </Link>
+
+                                    <button
+                                        onClick={handleLogout}
+                                        className="w-full flex items-center justify-center gap-2 py-3 bg-red-50 text-red-600 rounded-xl font-medium hover:bg-red-100 transition-colors border border-red-100"
+                                    >
+                                        <LogOut size={18} /> Sign Out
+                                    </button>
+                                </div>
+                            ) : (
+                                <Link href="/login" onClick={() => setIsMenuOpen(false)} className="mt-2">
+                                    <button className="w-full py-3 bg-[#2E2E2E] text-[#FAF7F2] rounded-xl font-medium hover:bg-[#2E2E2E]/90 transition-colors">
+                                        Login / Sign Up
+                                    </button>
+                                </Link>
+                            )}
                         </div>
                     </motion.div>
                 )}
